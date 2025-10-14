@@ -120,7 +120,7 @@ class DeepSortTracker:
                 x_values = [point[0] for point in recent_points[:-1]]  # All but last point
                 avg_x = sum(x_values) / len(x_values)
                 moved = abs(self.track_history[track_id][-1][0] - avg_x)
-                if moved > 3:
+                if moved > 10:
                     self.not_moved[track_id] = True
                 else:
                     self.not_moved[track_id] = False
