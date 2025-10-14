@@ -1,0 +1,33 @@
+# Environment variables
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# Model files (large binaries)
+*.pt
+*.pth
+*.caffemodel
+*.pb
+*.tar.gz
+
+# Output files
+outputs/
+runs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Test data (optional - uncomment if you don't want to track test videos)
+# test_data/
