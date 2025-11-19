@@ -187,9 +187,6 @@ class DeepSortTracker:
 
             self.out.write(frame)
 
-            if cv2.waitKey(1) & 0xFF == ord('q'):
-                break
-
         self.cap.release()
         self.out.release()
         print(f"Processing complete. Output video saved to {self.output_path}")
