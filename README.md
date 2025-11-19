@@ -62,7 +62,7 @@ The YOLOv8 model will download automatically on first run. You can also download
 ```bash
 # From Python:
 from ultralytics import YOLO
-model = YOLO('yolov8s.pt')  # Default model used in script
+model = YOLO('yolov8l.pt')  # Default model used in script
 ```
 
 ### 5. Prepare Your Video File
@@ -80,7 +80,7 @@ Edit the `main()` function in [video_objTracking_v2.py](video_objTracking_v2.py)
 
 ```python
 def main():
-    tracker = DeepSortTracker(model_path='yolov8s.pt', video_path='test_video_6.mp4')
+    tracker = DeepSortTracker(model_path='yolov8l.pt', video_path='test_video_6.mp4')
     tracker.run()
 ```
 
@@ -105,7 +105,7 @@ Edit the `main()` function or `DeepSortTracker.__init__()` to adjust:
 
 ```python
 # In main():
-model_path='yolov8s.pt'  # YOLO model to use
+model_path='yolov8l.pt'  # YOLO model to use
 video_path='your_video.mp4'  # Input video file
 
 # In DeepSortTracker.__init__():
@@ -114,9 +114,9 @@ self.output_path = os.path.join(output_folder, 'output_video_nseg_debug4.mp4')  
 
 **YOLO Model Trade-offs:**
 - `yolov8n.pt`: Fastest, least accurate (7MB)
-- `yolov8s.pt`: Balanced speed/accuracy (22MB) - Default
+- `yolov8s.pt`: Balanced speed/accuracy (22MB)
 - `yolov8m.pt`: Better accuracy, slower (52MB)
-- `yolov8l.pt`: High accuracy, needs GPU (87MB)
+- `yolov8l.pt`: High accuracy, needs GPU (87MB) - Default
 
 ### DeepSORT Parameters
 
@@ -159,7 +159,7 @@ Change `20` to adjust trail length (10-50 frames recommended).
 video_objectTracking_v2/
 ├── video_objTracking_v2.py            # Main tracking script with output saving
 ├── README.md                          # This file
-├── yolov8s.pt                         # YOLO model (auto-downloaded)
+├── yolov8l.pt                         # YOLO model (auto-downloaded)
 ├── outputs/                           # Saved output videos (auto-created)
 │   └── output_video_nseg_debug4.mp4  # Processed video output
 └── your_video.mp4                     # Your input video file
@@ -185,7 +185,7 @@ pip install deep-sort-realtime
 ### "FileNotFoundError: [Errno 2] No such file or directory"
 Check that your video file path is correct in the `main()` function:
 ```python
-tracker = DeepSortTracker(model_path='yolov8s.pt', video_path='test_video_6.mp4')
+tracker = DeepSortTracker(model_path='yolov8l.pt', video_path='test_video_6.mp4')
 ```
 Use absolute path if the file is in a different directory.
 
@@ -196,7 +196,7 @@ The output folder may not exist or codec issues:
 - On Windows, `mp4v` codec should work fine
 
 ### Performance Issues (Slow Processing)
-- Use smaller YOLO model: `yolov8n.pt` instead of `yolov8s.pt`
+- Use smaller YOLO model: `yolov8n.pt` or `yolov8s.pt` instead of `yolov8l.pt`
 - Reduce input video resolution (resize video before processing)
 - Enable GPU support (see below)
 - Close other applications

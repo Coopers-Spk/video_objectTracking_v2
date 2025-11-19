@@ -8,7 +8,7 @@ from deep_sort_realtime.deepsort_tracker import DeepSort
 import os
 
 class DeepSortTracker:
-    def __init__(self, model_path='yolov8s.pt', video_path='test_video_6.mp4'):
+    def __init__(self, model_path='yolov8l.pt', video_path='test_video_6.mp4'):
         # --- Model & Video Initialization ---
         self.model = YOLO(model_path)
         self.cap = cv2.VideoCapture(video_path)
@@ -196,7 +196,7 @@ class DeepSortTracker:
 
 def main():
     # Create an instance of the tracker class
-    tracker = DeepSortTracker(model_path='yolov8s.pt', video_path='test_video_6.mp4')
+    tracker = DeepSortTracker(model_path='yolov8l.pt', video_path='test_video_6.mp4')
     # Call the run method to start processing
     tracker.run()
 
